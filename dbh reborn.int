@@ -1,0 +1,33 @@
+// BEGIN_INTERNALS
+/*
+MAP_PLANE_MASTERS: 
+MAP_ZOOM: 1.000
+PACKAGE_DMS_URL: 
+PACKAGE_DMB_HUB: Mystic Water Mouse.DragonBall Hyperactive: Reborn
+LAST_COMPILE_TIME: 1529470157
+PACKAGE_DMS_RSCCHECK: OFF
+DIR: backup deadron deadron\characterhandling deadron\eventloop deadron\pathfinding 
+PACKAGE_RSC_NAME: C:\Program Files\BYOND\bin\DBH Reborn\dbh reborn\dbh reborn_rsc.zip
+AUTO_FILE_DIR: ON
+PACKAGE_DMB_INFO: 
+PACKAGE_DMB_CLEANCHECK: OFF
+PACKAGE_DME_CLEANCHECK: OFF
+PACKAGE_DMS_CLEANCHECK: OFF
+PACKAGE_DMS_INFO: 
+MAP_ICON_TYPE: 0
+PACKAGE_DME_NAME: C:\Program Files\BYOND\bin\DBH Reborn\dbh reborn\dbh reborn_src.zip
+LAST_COMPILE_VERSION: 511.1385
+PACKAGE_DMS_NAME: C:\Program Files\BYOND\bin\DBH Reborn\dbh reborn\dbh reborn_link.zip
+PACKAGE_DME_START: 
+PACKAGE_TYPE: 0
+WINDOW: Areas.dm
+PACKAGE_DME_INFO: 
+PACKAGE_DMB_EXECHECK: OFF
+PACKAGE_DMS_EXECHECK: OFF
+PACKAGE_RSC_CLEANCHECK: OFF
+FILE: Areas.dm
+MAP_INSTANCE_MODE: copy
+PACKAGE_DMB_NAME: C:\Program Files\BYOND\bin\DBH Reborn\dbh reborn\dbh reborn.zip
+PACKAGE_DME_DEMO: 
+*/
+// END_INTERNALS

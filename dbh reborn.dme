@@ -1,0 +1,42 @@
+// DM Environment file for dbh reborn.dme.
+// All manual changes should be made outside the BEGIN_ and END_ blocks.
+// New source code should be placed in .dm files: choose File/New --> Code File.
+
+// BEGIN_INTERNALS
+// END_INTERNALS
+// BEGIN_FILE_DIR
+#define FILE_DIR .
+#define FILE_DIR "deadron"
+#define FILE_DIR "deadron/characterhandling"
+#define FILE_DIR "deadron/characterhandling/demo"
+#define FILE_DIR "deadron/pathfinding"
+#define FILE_DIR "deadron/pathfinding/demo"
+// END_FILE_DIR
+
+// BEGIN_PREFERENCES
+// END_PREFERENCES
+
+// BEGIN_INCLUDE
+#include "Areas.dm"
+#include "creation.dm"
+#include "dbh reborn.dm"
+#include "ExplodeEffect.dm"
+#include "Explosions.dm"
+#include "mobs.dm"
+#include "Objects.dm"
+#include "Procedures.dm"
+#include "s_admin2.dm"
+#include "Turfs.dm"
+#include "Verbs - Attack.dm"
+#include "Verbs - general.dm"
+#include "Verbs - Power.dm"
+#include "Verbs - Training.dm"
+#include "Verbs - Uniques.dm"
+#include "world.dmp"
+#include "deadron\basecamp\BaseCamp.dm"
+#include "deadron\eventloop\eventloop.dm"
+#include "deadron\eventloop\implementation.dm"
+#include "deadron\pathfinding\implementation.dm"
+#include "deadron\pathfinding\PathFinding.dm"
+// END_INCLUDE
+

@@ -1,0 +1,172 @@
+<html>
+<head><title>Tournament Hub Ranking Algorithm</title></head>
+<body bgcolor=#000000 text=#A0A0DD link=#CCCCCC vlink=#6060CC>
+
+<h1>My Adaptable Network Tournament Ranking Algorithm (MANTRA!)</h1>
+<br><b>Author</b>: <a href=mailto:dan@dantom.com>Dan</a>
+<br><b>Version</b>: 1 (6-Sept-1999)
+
+<p>MANTRA is used by the tournament hub, a meeting place for players of
+competitive games.
+
+<p><hr><p>
+
+<p>A good algorithm for ranking players of a competitive game on the Internet
+must have several properties:
+
+<ol>
+<li> A player's rank should be an indicator of relative strength.  Players
+with higher rank should stand a good chance of beating players with lower
+rank.  (Duh.)
+
+<li> It must be flexible enough to make sense of free-for-all match making.
+That means we cannot control who plays who.  That is up to the players and
+to circumstances (i.e. which players are on-line at the same time and wish
+to play against each other).
+
+<li> It must not be swayed by "dummy" games.  A "dummy" is an identity created
+solely for the purpose of losing games to its opponent.  A naive ranking
+system that assigns points for games won might give somebody a high rank for
+beating dummies.
+
+<li> It must not discourage high ranking people from playing.  This is a very
+important one.  If high ranking players only stand to lose by playing, the
+ranking system spoils the fun.
+
+<li> New players should not have to go through lengthy waiting periods before
+their games count.
+</ol>
+
+<p>The MANTRA algorithm is a relatively simple system that incorporates these
+basic considerations.  Some of the requirements conflict with each other, so
+there is no perfect solution.  First I will describe how this one works.
+Then I'll discuss how it satisfies the stated requirements.  If you have a
+suggestion to improve matters, don't be shy.
+
+<p>The ranking algorithm enters the scores from each game into a big matrix
+which contains the cumulative score of every player against every other
+player.  This data is used to compute the player ranks which minimize the
+total ranking "conflict".
+
+<p>That means if <var>A</var> always beats <var>B</var> and <var>B</var>
+always beats <var>C</var>, <var>A</var> will have a higher rank than
+<var>B</var> and <var>B</var> will have a higher rank than <var>C</var>.
+
+<p>In the real world, however, the situation may be muddier.  For example,
+<var>A</var> may score high against <var>B</var> but low against
+<var>C</var>, while <var>B</var> scores fairly well against <var>C</var>.  In
+situations such as this, there is no way to rank the people in a straight
+line without conflicting with the information from the score matrix.  The
+algorithm therefore does the best it can by finding the ranks which minimize
+the total degree of conflict.  Where <var>A</var>, <var>B</var>, and
+<var>C</var> land, therefore depends on the numbers and possibly on games
+they have played against other people.
+
+<p>The following example helps illustrate the whole process.  It is designed
+to rank <var>A</var> over <var>B</var> over <var>C</var>, with a little statistical "noise" thrown in to make
+it more realistic.
+
+<p>Suppose we have the results from the following games:
+
+
+<xmp>
+A=2, B=0    (A beats B)
+A=2, C=0    (A beats C)
+A=1, C=1    (A ties C)
+B=2, C=0    (B beats C)
+B=0, C=2    (C beats B)
+B=2, C=0    (B beats C)
+</xmp>
+
+<p>This produces the following score matrix:
+
+<table border>
+<tr><td>   <td>A   <td>B   <td>C
+
+<tr><td>A  <td>5   <td>2   <td>3
+
+<tr><td>B  <td>0   <td>4   <td>4
+
+<tr><td>C  <td>1   <td>2   <td>3
+</table>
+
+<p>The ranking conflict for the six possible orderings can be computed from
+the matrix.
+
+<p>The conflict between two players is computed according to the following
+formula:
+
+<xmp>
+c = (s[A][B] - s[B][A])/(s[A][B] + s[B][A])
+if( r[A]  >  r[B] ) conflict = abs(1 - c)
+if( r[A]  <  r[B] ) conflict = abs(1 + c)
+if( r[A]  == r[B] ) conflict = abs(c)
+if( (s[A][B] - s[B][A]) == 0 ) conflict = 0
+</xmp>
+
+<p>Here <code>r[A]</code> is the rank of <var>A</var>, <code>s[A][B]</code>
+is the cumulative score of <var>A</var> against <var>B</var> (which is 2 in
+this example), and so on.
+
+<p>Using this formula, the total ranking conflict for the six possible
+orderings are displayed below:
+
+<xmp>
+ABC = AB + AC + BC = 1.2
+ACB = AC + AB + CB = 2.2
+BAC = BA + BC + AC = 3.2
+BCA = BC + BA + CA = 4.2
+CAB = CA + CB + AB = 3.2
+CBA = CB + CA + BA = 5.2
+</xmp>
+
+<p>In addition to these, the algorithm also considers orderings in which two or
+more of the people have the same rank.  In this particular example, however,
+that doesn't change the final result.  Clearly, <var>ABC</var> has the
+lowest ranking conflict.  The algorithm got the right answer.  Amazing!
+
+<p>You might be thinking, that the diagonal elements in the score matrix (which
+we never used) could have given the answer a lot easier.  After all, these
+appear to descend in order of rank.  However, such an algorithm would
+essentially be crediting players for the number of games they have won.
+
+<p>Enter player <var>D</var>, the dummy.  Consider the following score
+matrix:
+
+<table border>
+<tr><td>   <td>A   <td>B   <td>C   <td>D
+
+<tr><td>A  <td>5   <td>2   <td>3   <td>0
+
+<tr><td>B  <td>0   <td>4   <td>4   <td>0
+
+<tr><td>C  <td>1   <td>2   <td>45  <td>42
+
+<tr><td>D  <td>0   <td>0   <td>0   <td>0
+</table>
+
+<p>It is obvious what is happening here.  <var>D</var> is <var>C</var>'s
+dummy, or else <var>D</var> and <var>C</var> really like to play each other,
+despite the fact that <var>C</var> is a much better player.  In either case,
+the MANTRA algorithm will not be influenced in its choice of rankings
+between <var>A</var>, <var>B</var>, and <var>C</var> by the introduction of
+player <var>D</var>.  Try it and you will see.  <var>D</var> does not
+contribute any terms to the total conflict except in relation to
+<var>C</var>.  The algorithm passes the dummy test.
+
+<p>Now suppose <var>D</var> challenges <var>A</var>.  You might think player
+<var>A</var> only stands to lose by the encounter and should therefore play
+chicken to preserve rank.  While that is partially true, <var>A</var> might
+consider that there are some advantages to having a well established rank.
+The more people <var>A</var> plays against, the broader and more stable is
+the support for <var>A</var>'s rank.  That puts more terms in the conflict
+sum, making it less likely for some event outside of <var>A</var>'s control
+to cause a loss of rank.
+
+<p>If you have read this far, you might appreciate the addition of a rank
+uncertainty to the system.  That would tell the difference between an
+upstart and someone with a well established rank.  However, I'm feeling like
+a bit of an upstart myself these days.  Let's give the upstarts a chance...
+
+</body>
+</html>

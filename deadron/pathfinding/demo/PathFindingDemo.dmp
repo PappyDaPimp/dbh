@@ -1,0 +1,25 @@
+"a" = (/turf,/area)
+"b" = (/mob/npc,/turf,/area)
+
+(1,1,1) = {"
+aaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaabaaaaaaaaa
+aaaaaaaaaaaaaabaaaaa
+aaaaaababaaabaaaaaaa
+aaabaaaaaaaaaaaaaaaa
+aaaaaaaaabbbaaaaaaaa
+abaabbabaaaaaaabbaaa
+aabaabaaaaaabaaabbaa
+aaaabbaaaabaaaaaabaa
+baaaaababaaaaabaaaaa
+aabaaaaaaaabaaaaaaaa
+aaaaabaaaabaaaabaaba
+aabaaaaaaabaabaaaaaa
+aaaaaaabaabaaaaabaaa
+baababaaababaaaaaaba
+aaaaaaaaaaaaabaaaaaa
+aaaaabaabaabaababaaa
+aaaaaaaaaaaaaaaaaaba
+"}
