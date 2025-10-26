@@ -1,0 +1,2 @@
+# Ignore third-party tooling that is cloned on demand.
+tools/DMI2PNG/
