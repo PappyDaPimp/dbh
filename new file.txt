@@ -1,6 +1,6 @@
-python "D:\path\to\dmi2png.py" ^
-  --src "." ^
-  --out "assets" ^
+python tools\run_dmi2png.py ^
+  --src . ^
+  --out assets ^
   --tile 32 ^
   --groups ^
     characters:player.dmi,vegeta.dmi,gohan.dmi,trunks.dmi ^
