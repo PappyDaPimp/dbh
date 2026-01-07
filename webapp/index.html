@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GSA Auctions Computer Buyer + ZaneGPT</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>GSA Auctions Computer Buyer</h1>
+        <p class="subtitle">Results-first guidance powered by ZaneGPT.</p>
+      </div>
+      <div class="controls">
+        <label class="toggle">
+          <input id="salvageToggle" type="checkbox" />
+          <span>Include salvage</span>
+        </label>
+        <label class="toggle">
+          <input id="bulkToggle" type="checkbox" />
+          <span>Include bulk lots</span>
+        </label>
+        <button id="shortlistButton" class="ghost">Shortlist</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="results">
+        <div class="search-row">
+          <input id="searchInput" type="text" placeholder="Search computers (e.g., laptops, desktops, Dell Latitude)" />
+          <button id="searchButton">Search</button>
+        </div>
+        <div class="status-row">
+          <div>
+            <strong>Ranking:</strong>
+            <span id="rankingMode">Best → Worst</span>
+            <span id="rankingWeights" class="pill"></span>
+          </div>
+          <div class="hint">Results show first. Ask ZaneGPT to refine.</div>
+        </div>
+        <div id="resultsContainer" class="card-grid"></div>
+      </section>
+
+      <aside class="chat" id="chatPanel">
+        <header>
+          <h2>ZaneGPT</h2>
+          <button id="chatToggle" class="ghost">Collapse</button>
+        </header>
+        <div id="chatLog" class="chat-log"></div>
+        <div class="chat-input">
+          <textarea id="chatInput" placeholder="Ask for a better fit, e.g., 'prioritize i7 laptops under $400' or 'show only Lenovo'..."></textarea>
+          <button id="chatSend">Send</button>
+        </div>
+      </aside>
+    </main>
+
+    <div id="shortlistDrawer" class="drawer hidden">
+      <header>
+        <h3>Shortlist</h3>
+        <button id="shortlistClose" class="ghost">Close</button>
+      </header>
+      <div id="shortlistItems" class="drawer-body"></div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
